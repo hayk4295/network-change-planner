@@ -1,0 +1,36 @@
+{
+  "changes": [
+    {
+      "id": "CH-201",
+      "title": "Collect and verify the switch baseline",
+      "approval_ref": "CAB-EXAMPLE-201",
+      "owner": "Network lab team",
+      "assets": ["office-switch-02"],
+      "impact": "Read-only collection; no expected downtime.",
+      "start": "2027-02-09T18:00:00+04:00",
+      "end": "2027-02-09T18:30:00+04:00",
+      "rollback": {
+        "trigger": "Collection raises a health warning.",
+        "minutes": 5,
+        "steps": ["Stop the collection.", "Record the warning and notify the change owner."]
+      },
+      "depends_on": []
+    },
+    {
+      "id": "CH-202",
+      "title": "Replace labels on unused switch ports",
+      "approval_ref": "CAB-EXAMPLE-202",
+      "owner": "Network lab team",
+      "assets": ["Office-Switch-02"],
+      "impact": "No expected downtime; do not disturb connected cables.",
+      "start": "2027-02-09T14:30:00Z",
+      "end": "2027-02-09T15:00:00Z",
+      "rollback": {
+        "trigger": "New labels do not match the approved port map.",
+        "minutes": 10,
+        "steps": ["Restore the labels from the verified baseline.", "Recheck the port map."]
+      },
+      "depends_on": ["CH-201"]
+    }
+  ]
+}

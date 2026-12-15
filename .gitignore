@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+plan.local.json
+report.local.json
